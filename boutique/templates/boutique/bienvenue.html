@@ -1,0 +1,18 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Bienvenue - StockProd{% endblock %}
+{% block contenu %}
+<div class="carte centre">
+  <div class="logo"><svg class="icone-svg"><use href="#icone-boutique"></use></svg></div>
+  <h1>Votre boutique est prête</h1>
+  <p class="gras">{{ boutique.nom }}</p>
+</div>
+
+<div class="bandeau-vert centre">
+  <div class="doux">Code de votre boutique</div>
+  <div class="grand-chiffre">{{ boutique.code }}</div>
+  <p class="aide-claire">Notez-le sur papier. Il faut ce code, plus votre code secret, pour ouvrir la boutique sur un autre téléphone.</p>
+</div>
+
+<a class="gros-bouton" href="{% url 'produit_nouveau' %}">Ajouter mon premier produit</a>
+<a class="gros-bouton clair" href="{% url 'accueil' %}">Aller à l'accueil</a>
+{% endblock %}

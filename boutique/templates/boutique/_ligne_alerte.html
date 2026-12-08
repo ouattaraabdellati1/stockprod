@@ -1,0 +1,8 @@
+<div class="carte ligne-produit">
+  {% include "boutique/_photo.html" with p=p classe="mini" %}
+  <div class="grow">
+    <div class="nom">{{ p.nom }}</div>
+    {% include "boutique/_statut.html" with p=p %}
+  </div>
+  <a class="bouton" href="{% url 'ajouter_stock' p.pk %}?suite={{ request.path|urlencode }}">Ajouter</a>
+</div>

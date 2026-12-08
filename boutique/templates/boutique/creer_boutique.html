@@ -1,0 +1,38 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Créer ma boutique - StockProd{% endblock %}
+{% block entete %}{% endblock %}
+{% block nav %}{% endblock %}
+{% block contenu %}
+<div class="connexion">
+  <div class="logo"><svg class="icone-svg"><use href="#icone-boutique"></use></svg></div>
+  <div class="marque">STOCKPROD</div>
+  <h1>Créer ma boutique</h1>
+
+  <form method="post" autocomplete="off" class="gauche">
+    {% csrf_token %}
+    {% if erreur %}<p class="message error">✗ {{ erreur }}</p>{% endif %}
+
+    <div class="carte">
+      <h2><svg class="icone-svg"><use href="#icone-ticket"></use></svg> Code d'invitation</h2>
+      <p class="aide">Le code à 8 chiffres qu'on vous a remis.</p>
+      <input type="text" name="code" class="champ" inputmode="numeric" pattern="[0-9 ]*" maxlength="9" value="{{ valeurs.code }}" required placeholder="1234 5678">
+    </div>
+
+    <div class="carte">
+      <h2><svg class="icone-svg"><use href="#icone-etiquette"></use></svg> Nom de votre boutique</h2>
+      <input type="text" name="nom" class="champ" maxlength="120" value="{{ valeurs.nom }}" required placeholder="Ex. : Alimentation Wend-Kouni">
+    </div>
+
+    <div class="carte">
+      <h2><svg class="icone-svg"><use href="#icone-cle"></use></svg> Votre code secret (4 chiffres)</h2>
+      <p class="aide">Choisissez-le vous-même. Ne le donnez à personne.</p>
+      <input type="password" name="pin" class="champ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password">
+      <p class="aide">Écrivez-le encore :</p>
+      <input type="password" name="pin2" class="champ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="new-password">
+    </div>
+
+    <button type="submit" class="gros-bouton">✓ Créer ma boutique</button>
+  </form>
+  <p><a href="{% url 'connexion' %}">J'ai déjà une boutique</a></p>
+</div>
+{% endblock %}

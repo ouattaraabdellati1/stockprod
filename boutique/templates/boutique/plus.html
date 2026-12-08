@@ -1,0 +1,10 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Plus - StockProd{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">Plus</h1>
+<div class="carte centre"><span class="gris">Code de ma boutique</span><div class="grand-chiffre noir">{{ boutique.code }}</div><p class="aide">Pour ouvrir la boutique sur un autre téléphone.</p></div>
+<a class="carte menu-ligne" href="{% url 'historique' %}"><svg class="icone-svg"><use href="#icone-recu"></use></svg> Les ventes (annuler une vente)</a>
+<a class="carte menu-ligne" href="{% url 'produits' %}"><svg class="icone-svg"><use href="#icone-boite"></use></svg> Mes produits</a>
+<a class="carte menu-ligne" href="{% url 'codes' %}"><svg class="icone-svg"><use href="#icone-cle"></use></svg> Changer les codes</a>
+<a class="carte menu-ligne" href="{% url 'deconnexion' %}" data-deconnexion><svg class="icone-svg"><use href="#icone-sortie"></use></svg> Sortir</a>
+{% endblock %}

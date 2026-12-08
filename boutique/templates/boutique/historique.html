@@ -1,0 +1,30 @@
+{% extends "boutique/base.html" %}
+{% load format %}
+{% block titre %}Les ventes - StockProd{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">Les ventes</h1>
+{% for v in ventes %}
+<div class="carte {% if v.annulee %}annulee{% endif %}">
+  <div class="ligne">
+    <b>{{ v.date|date:"d/m H:i" }}</b>
+    <span class="gras">{{ v.total|milliers }} FCFA</span>
+  </div>
+  <ul class="liste-lignes">
+    {% for l in v.lignes.all %}<li>{{ l.quantite }} × {{ l.produit.nom }}</li>{% endfor %}
+  </ul>
+  <div class="ligne">
+    <span class="gris">{% if v.par == 'employe' %}Employé{% else %}Gérant{% endif %}</span>
+    {% if v.annulee %}
+      <span class="badge badge-fini">✗ Annulée</span>
+    {% else %}
+      <form method="post" action="{% url 'annuler_vente' v.pk %}" onsubmit="return confirm('Annuler cette vente ? Le stock sera remis.');">
+        {% csrf_token %}
+        <button type="submit" class="bouton danger">Annuler</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<p class="vide">Pas encore de vente.</p>
+{% endfor %}
+{% endblock %}

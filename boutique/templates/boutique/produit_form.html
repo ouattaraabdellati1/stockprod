@@ -1,0 +1,81 @@
+{% extends "boutique/base.html" %}
+{% block titre %}{% if nouveau %}Nouveau produit{% else %}Modifier{% endif %} - StockProd{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">{% if nouveau %}Nouveau produit{% else %}{{ produit.nom }}{% endif %}</h1>
+
+<form method="post" enctype="multipart/form-data" data-pave>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<p class="erreur">✗ {{ form.non_field_errors.0 }}</p>{% endif %}
+
+  <div class="carte">
+    <h2><svg class="icone-svg"><use href="#icone-appareil"></use></svg> Photo du produit</h2>
+    <p class="aide">Cadrez le paquet ou la boîte bien au centre.</p>
+    <div class="apercu" id="apercu">
+      {% if produit and produit.photo %}<img src="{{ produit.photo.url }}" alt="">{% else %}<svg class="icone-svg"><use href="#icone-boite"></use></svg>{% endif %}
+    </div>
+    <button type="button" class="gros-bouton clair" data-photo="camera"><svg class="icone-svg"><use href="#icone-appareil"></use></svg> Prendre la photo</button>
+    <button type="button" class="bouton-large" data-photo="galerie"> Choisir dans la galerie</button>
+    <input type="file" name="photo" id="id_photo" accept="image/*" data-redimensionner hidden>
+    {% if form.photo.errors %}<p class="erreur">✗ {{ form.photo.errors.0 }}</p>{% endif %}
+  </div>
+
+  <div class="carte">
+    <h2> Nom du produit</h2>
+    <input type="text" name="nom" id="id_nom" value="{{ form.nom.value|default_if_none:'' }}" class="champ" maxlength="150" required placeholder="Ex. : Lait Bonnet Rouge 410g">
+    {% if form.nom.errors %}<p class="erreur">✗ {{ form.nom.errors.0 }}</p>{% endif %}
+  </div>
+
+  <div class="carte">
+    <h2> Prix de vente au client <small>FCFA</small></h2>
+    <div class="stepper">
+      <button type="button" class="carre" data-pas="-50" aria-label="Moins">−</button>
+      <input type="number" name="prix_vente" value="{{ form.prix_vente.value|default_if_none:0 }}" min="0" inputmode="numeric" class="stepper-valeur" data-champ>
+      <button type="button" class="carre" data-pas="50" aria-label="Plus">+</button>
+    </div>
+    <div class="rapides"><button type="button" data-ajout="50">+50</button><button type="button" data-ajout="100">+100</button><button type="button" data-ajout="250">+250</button><button type="button" data-ajout="500">+500</button></div>
+    {% if form.prix_vente.errors %}<p class="erreur">✗ {{ form.prix_vente.errors.0 }}</p>{% endif %}
+  </div>
+
+  <div class="carte">
+    <h2><svg class="icone-svg"><use href="#icone-recu"></use></svg> Prix d'achat <small>(ce que vous payez)</small></h2>
+    <p class="aide">Sert à calculer ce que vous gagnez.</p>
+    <div class="stepper">
+      <button type="button" class="carre" data-pas="-50" aria-label="Moins">−</button>
+      <input type="number" name="prix_achat" value="{{ form.prix_achat.value|default_if_none:0 }}" min="0" inputmode="numeric" class="stepper-valeur" data-champ>
+      <button type="button" class="carre" data-pas="50" aria-label="Plus">+</button>
+    </div>
+    <div class="rapides"><button type="button" data-ajout="50">+50</button><button type="button" data-ajout="100">+100</button><button type="button" data-ajout="250">+250</button><button type="button" data-ajout="500">+500</button></div>
+    {% if form.prix_achat.errors %}<p class="erreur">✗ {{ form.prix_achat.errors.0 }}</p>{% endif %}
+  </div>
+
+  {% if nouveau %}
+  <div class="carte">
+    <h2><svg class="icone-svg"><use href="#icone-boite"></use></svg> Nombre d'unités reçues</h2>
+    <div class="stepper">
+      <button type="button" class="carre" data-pas="-1" aria-label="Moins">−</button>
+      <input type="number" name="quantite_initiale" value="0" min="0" inputmode="numeric" class="stepper-valeur" data-champ>
+      <button type="button" class="carre" data-pas="1" aria-label="Plus">+</button>
+    </div>
+    <div class="rapides"><button type="button" data-ajout="6">+6</button><button type="button" data-ajout="12" class="fort">+12 (Carton)</button><button type="button" data-ajout="24">+24</button></div>
+  </div>
+  {% endif %}
+
+  <button type="submit" class="gros-bouton">✓ Enregistrer le produit</button>
+</form>
+
+{% if not nouveau %}
+<form method="post" action="{% url 'retirer_stock' produit.pk %}" class="carte">
+  {% csrf_token %}
+  <h2>Retirer du stock</h2>
+  <p class="aide">Pour un produit cassé, perdu ou périmé. Il en reste {{ produit.quantite_stock }}.</p>
+  <input type="number" name="quantite" min="1" inputmode="numeric" class="champ" placeholder="Combien ?" required>
+  <input type="text" name="motif" class="champ" placeholder="Pourquoi ? (cassé, perdu...)" maxlength="100">
+  <button type="submit" class="gros-bouton danger">Retirer</button>
+</form>
+<form method="post" class="carte" onsubmit="return confirm('Retirer ce produit de la liste ?');">
+  {% csrf_token %}
+  <input type="hidden" name="desactiver" value="1">
+  <button type="submit" class="gros-bouton danger clair">Retirer ce produit de la liste</button>
+</form>
+{% endif %}
+{% endblock %}

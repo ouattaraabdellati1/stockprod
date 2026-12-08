@@ -1,0 +1,28 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Ajouter du stock - StockProd{% endblock %}
+{% block contenu %}
+<div class="carte ligne-produit">
+  {% include "boutique/_photo.html" with p=produit classe="mini" %}
+  <div class="grow">
+    <div class="nom">{{ produit.nom }}</div>
+    {% include "boutique/_statut.html" with p=produit %}
+  </div>
+</div>
+
+<form method="post" class="carte" data-pave>
+  {% csrf_token %}
+  <input type="hidden" name="suite" value="{{ suite }}">
+  <h2>Nombre d'unités reçues</h2>
+  <div class="stepper">
+    <button type="button" class="carre" data-pas="-1" aria-label="Moins">−</button>
+    <input type="number" name="quantite" value="0" min="0" inputmode="numeric" class="stepper-valeur" data-champ>
+    <button type="button" class="carre" data-pas="1" aria-label="Plus">+</button>
+  </div>
+  <div class="rapides">
+    <button type="button" data-ajout="6">+6</button>
+    <button type="button" data-ajout="12" class="fort">+12 (Carton)</button>
+    <button type="button" data-ajout="24">+24</button>
+  </div>
+  <button type="submit" class="gros-bouton"> Enregistrer</button>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "boutique/base.html" %}
+{% load format %}
+{% load static %}
+{% block titre %}Vendre - StockProd{% endblock %}
+{% block contenu %}
+<div class="recherche carte">
+  <svg class="icone-svg"><use href="#icone-recherche"></use></svg>
+  <input type="search" id="recherche" placeholder="Chercher un produit..." autocomplete="off">
+</div>
+
+<div class="grille" id="grille">
+  {% for p in produits %}
+    <button type="button" class="produit-carte {% if p.quantite_stock <= 0 %}fini{% endif %}"
+            data-id="{{ p.pk }}" data-nom="{{ p.nom }}" data-prix="{{ p.prix_vente }}" data-stock="{{ p.quantite_stock }}"
+            {% if p.quantite_stock <= 0 %}disabled{% endif %}>
+      <span class="compteur" hidden></span>
+      {% if p.quantite_stock <= 0 %}<span class="etiquette-fini">✗ Fini</span>{% endif %}
+      {% include "boutique/_photo.html" with p=p classe="grande" %}
+      <span class="nom">{{ p.nom }}</span>
+      <span class="prix">{{ p.prix_vente|milliers }} <small>FCFA</small></span>
+    </button>
+  {% empty %}
+    <p class="vide">Aucun produit. Allez dans « Produits » pour en ajouter.</p>
+  {% endfor %}
+</div>
+
+<section class="panier carte" id="panier" hidden>
+  <div id="lignes-panier"></div>
+  <div class="total-ligne"><span>Total :</span><b id="total">0 FCFA</b></div>
+  <p class="erreur centre" id="erreur-vente" hidden></p>
+  <button type="button" class="gros-bouton" id="valider">✓ Valider la vente</button>
+</section>
+<p class="info-file" id="info-file" hidden></p>
+{% endblock %}
+{% block scripts %}<script src="{% static 'boutique/vendre.js' %}"></script>{% endblock %}

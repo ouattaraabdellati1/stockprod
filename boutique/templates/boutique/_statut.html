@@ -1,0 +1,1 @@
+{% if p.statut == 'fini' %}<span class="badge badge-fini">✗ Fini (0)</span>{% elif p.statut == 'presque' %}<span class="badge badge-presque">! Reste {{ p.quantite_stock }}</span>{% else %}<span class="badge badge-ok">✓ {{ p.quantite_stock }} en stock</span>{% endif %}

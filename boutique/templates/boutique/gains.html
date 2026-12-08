@@ -1,0 +1,36 @@
+{% extends "boutique/base.html" %}
+{% load format %}
+{% block titre %}Gains - StockProd{% endblock %}
+{% block contenu %}
+<div class="onglets">
+  <a class="{% if periode == 'jour' %}actif{% endif %}" href="?p=jour">Aujourd'hui</a>
+  <a class="{% if periode == 'semaine' %}actif{% endif %}" href="?p=semaine">Cette semaine</a>
+  <a class="{% if periode == 'mois' %}actif{% endif %}" href="?p=mois">Ce mois</a>
+</div>
+
+<section class="carte">
+  <div class="ligne"><span class="gris">Ce que j'ai vendu</span><span class="icone-rond"><svg class="icone-svg"><use href="#icone-panier"></use></svg></span></div>
+  <div class="grand-chiffre noir">{{ vendu|milliers }} <small>FCFA</small></div>
+  <p class="aide">Total de toutes vos ventes.</p>
+</section>
+
+<section class="bandeau-vert">
+  <div class="ligne"><span class="doux">Ce que j'ai gagné</span><span class="icone-rond"><svg class="icone-svg"><use href="#icone-piece"></use></svg></span></div>
+  <div class="grand-chiffre">{{ gagne|milliers }} <small>FCFA</small></div>
+  <p class="aide-claire"><svg class="icone-svg"><use href="#icone-info"></use></svg> L'argent qui reste après avoir payé la marchandise.</p>
+</section>
+
+<h2 class="titre-ligne">Mes 3 meilleurs produits</h2>
+{% for m in meilleurs %}
+<div class="carte ligne-produit">
+  <span class="rang">{{ forloop.counter }}</span>
+  {% include "boutique/_photo.html" with p=m.produit classe="mini" %}
+  <div class="grow">
+    <div class="nom">{{ m.produit.nom }}</div>
+    <div class="gain-texte">{{ m.gain_total|milliers }} FCFA gagnés</div>
+  </div>
+</div>
+{% empty %}
+<p class="vide">Pas encore de vente sur cette période.</p>
+{% endfor %}
+{% endblock %}

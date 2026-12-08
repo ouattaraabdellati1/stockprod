@@ -1,0 +1,52 @@
+{% extends "boutique/base.html" %}
+{% load static %}
+{% block titre %}Connexion - StockProd{% endblock %}
+{% block entete %}{% endblock %}
+{% block nav %}{% endblock %}
+{% block contenu %}
+<div class="connexion">
+  <div class="logo"><svg class="icone-svg"><use href="#icone-boutique"></use></svg></div>
+  <div class="marque">STOCKPROD</div>
+  <div class="entete-actions centre">
+    <button type="button" class="puce-langue" id="langue" aria-label="Langue de la voix">FR</button>
+    <button type="button" class="haut-parleur" id="haut-parleur" aria-label="Écouter"><svg class="icone-svg"><use href="#icone-haut-parleur"></use></svg></button>
+  </div>
+
+  <form method="post" id="form-connexion" autocomplete="off">
+    {% csrf_token %}
+    <input type="hidden" name="role" id="role" value="{{ role_choisi }}">
+    <input type="hidden" name="pin" id="pin">
+
+    {% if code %}
+      <input type="hidden" name="code" value="{{ code }}">
+      <p class="gris">Boutique n° <b>{{ code }}</b> · <a href="?changer=1">Autre boutique</a></p>
+    {% else %}
+      <div class="carte">
+        <p class="gras">Code de la boutique (5 chiffres)</p>
+        <input type="text" name="code" class="champ" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="Ex. : 48213" required>
+      </div>
+    {% endif %}
+
+    <div class="choix-role">
+      <button type="button" data-role="gerant" class="{% if role_choisi != 'employe' %}actif{% endif %}"><svg class="icone-svg"><use href="#icone-personne"></use></svg> Gérant (Patron)</button>
+      <button type="button" data-role="employe" class="{% if role_choisi == 'employe' %}actif{% endif %}"><svg class="icone-svg"><use href="#icone-carte"></use></svg> Employé (Vendeur)</button>
+    </div>
+
+    <div class="carte">
+      <p class="centre gras">Entrez votre code secret (4 chiffres)</p>
+      <div class="ronds" id="ronds"><span></span><span></span><span></span><span></span></div>
+      {% if erreur %}<p class="erreur centre">✗ {{ erreur }}</p>{% endif %}
+    </div>
+
+    <div class="clavier" id="clavier">
+      {% for n in "123456789" %}<button type="button" data-chiffre="{{ n }}">{{ n }}</button>{% endfor %}
+      <span></span>
+      <button type="button" data-chiffre="0">0</button>
+      <button type="button" class="effacer" data-effacer aria-label="Effacer">⌫</button>
+    </div>
+
+    <button type="submit" class="gros-bouton" id="ouvrir" disabled><svg class="icone-svg"><use href="#icone-cadenas"></use></svg> Ouvrir ma boutique</button>
+  </form>
+  <p><a href="{% url 'creer_boutique' %}">Créer ma boutique (j'ai un code d'invitation)</a></p>
+</div>
+{% endblock %}

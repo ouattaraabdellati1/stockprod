@@ -1,0 +1,18 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Les codes - StockProd{% endblock %}
+{% block contenu %}
+<h1 class="titre-page">Changer les codes</h1>
+<form method="post" class="carte">
+  {% csrf_token %}
+  <h2>Quel code ?</h2>
+  <div class="choix-role">
+    <label><input type="radio" name="role" value="gerant" checked><svg class="icone-svg"><use href="#icone-personne"></use></svg> Gérant</label>
+    <label><input type="radio" name="role" value="employe"><svg class="icone-svg"><use href="#icone-carte"></use></svg> Employé{% if not a_employe %} (pas encore de code){% endif %}</label>
+  </div>
+  <h2>Nouveau code (4 chiffres)</h2>
+  <input type="password" name="pin" class="champ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+  <h2>Écrivez-le encore</h2>
+  <input type="password" name="pin2" class="champ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+  <button type="submit" class="gros-bouton">✓ Changer le code</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "boutique/base.html" %}
+{% load format %}
+{% block titre %}Produits - StockProd{% endblock %}
+{% block contenu %}
+<a class="gros-bouton" href="{% url 'produit_nouveau' %}">Nouveau produit</a>
+
+<div class="filtres">
+  <a class="{% if filtre == 'tout' %}actif{% endif %}" href="?f=tout">Tout ({{ nb.tout }})</a>
+  <a class="{% if filtre == 'presque' %}actif{% endif %}" href="?f=presque">Presque fini ({{ nb.presque }})</a>
+  <a class="{% if filtre == 'fini' %}actif{% endif %}" href="?f=fini">Fini ({{ nb.fini }})</a>
+</div>
+
+{% for p in produits %}
+<div class="carte produit-ligne">
+  <div class="ligne-produit">
+    {% include "boutique/_photo.html" with p=p classe="mini" %}
+    <div class="grow">
+      {% if role == 'gerant' %}<a class="nom lien-discret" href="{% url 'produit_modifier' p.pk %}">{{ p.nom }}</a>{% else %}<div class="nom">{{ p.nom }}</div>{% endif %}
+      <div class="prix">{{ p.prix_vente|milliers }} FCFA</div>
+    </div>
+    {% include "boutique/_statut.html" with p=p %}
+  </div>
+  <a class="bouton-large {% if p.statut == 'fini' %}fort{% endif %}" href="{% url 'ajouter_stock' p.pk %}">Ajouter stock</a>
+</div>
+{% empty %}
+<p class="vide">Rien à montrer ici.</p>
+{% endfor %}
+{% endblock %}

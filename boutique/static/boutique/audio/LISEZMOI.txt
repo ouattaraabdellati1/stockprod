@@ -1,0 +1,13 @@
+Messages vocaux (bouton haut-parleur)
+=====================================
+Mettez ici les enregistrements, un par écran et par langue :
+
+  connexion-fr.mp3   connexion-mos.mp3
+  accueil-fr.mp3     accueil-mos.mp3
+  vendre-fr.mp3      vendre-mos.mp3
+  produits-fr.mp3    produits-mos.mp3
+  gains-fr.mp3       gains-mos.mp3
+  plus-fr.mp3        plus-mos.mp3
+
+"fr" = français, "mos" = mooré. Si un fichier manque, le bouton ne fait rien.
+Phrases courtes : "Touchez la photo du produit que le client achète. Puis touchez Valider la vente."

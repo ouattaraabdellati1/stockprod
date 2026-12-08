@@ -1,0 +1,24 @@
+{% extends "boutique/base.html" %}
+{% load format %}
+{% block contenu %}
+<section class="bandeau-vert">
+  <div class="ligne">
+    <span class="doux">Vendu aujourd'hui</span>
+    <span class="pastille"> {{ nombre }} vente{{ nombre|pluralize }}</span>
+  </div>
+  <div class="grand-chiffre">{{ vendu|milliers }} <small>FCFA</small></div>
+</section>
+<p class="hier">Ventes d'hier : <b>{{ hier|milliers }} FCFA</b> · <a href="{% url 'historique' %}">Voir l'historique</a></p>
+
+<div class="deux-boutons">
+  <a class="tuile pleine" href="{% url 'vendre' %}"><svg class="icone-svg"><use href="#icone-panier"></use></svg>Vendre</a>
+  <a class="tuile claire" href="{% url 'produits' %}"><svg class="icone-svg"><use href="#icone-boite"></use></svg>Ajouter du stock</a>
+</div>
+
+<h2 class="titre-ligne">Presque fini <span class="badge badge-fini">! {{ nb_alertes }}</span></h2>
+{% for p in presque %}
+  {% include "boutique/_ligne_alerte.html" %}
+{% empty %}
+  <p class="vide">✓ Tout va bien, rien n'est presque fini.</p>
+{% endfor %}
+{% endblock %}
